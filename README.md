@@ -36,12 +36,12 @@ The lab never calls a model, so you don't need an API key.
 Support escalated six answers from the assistant this week. Some customers got a wrong answer. A complaint doesn't always mean the assistant was wrong, though. The team lead's proposal is to switch to a bigger model. Before anyone approves that, find out what actually went wrong.
 
 1. **Check the system.** Run `evaluate`. Note which check fails and which questions cause it. Don't fix anything yet.
-2. **Diagnose the incidents.** Run `trace` for each of I1 to I6. In `diagnosis.md`, write whether the answer actually failed, the first layer that failed, and one or two trace observations that show it.
-3. **Write a regression question.** Add one question to `eval/questions.yaml` that reproduces the code-related failure. Run `evaluate` and confirm it fails. Don't reuse an incident question.
+2. **Diagnose the incidents.** Run `trace` for each of I1 to I6. In `diagnosis.md`, a file already in the lab folder with a table row for each incident, write whether the answer actually failed, the first layer that failed, and one or two trace observations that show it.
+3. **Write a regression question.** Add one question to `eval/questions.yaml` that reproduces the code-related failure. Run `evaluate`, confirm it fails, and note the result in `diagnosis.md` under Your new evaluation question. Don't reuse an incident question.
 4. **Fix the code.** Make the smallest appropriate change.
 5. **Prove it.** Run `evaluate` again. Your new question passes, and both checks say PASS.
 
-Don't change the existing evaluation questions, their expected chunks, or the context budget.
+Don't change the existing evaluation questions, their expected chunks, or the context budget. The context budget is the 500-token limit on the earlier conversation and chunks added to the prompt. Tokens are the small pieces of text that the lab's tokenizer counts.
 
 **What you'll have when you're done**
 
@@ -64,7 +64,7 @@ Each trace follows one question through the system, in the same order as the `tr
 5. **Prompt sent to the model.** The exact text the model saw.
 6. **Recorded answer.** What the assistant said, followed by the support note.
 
-Sections 1 to 3 are the chunks check in the habit diagram on the lab page, 4 and 5 are the prompt check, and 6 is the answer check. `inspect` shows sections 1 to 4 for any question, run live on the current code. A trace shows what happened at the time. Your fix changes what the system would send next time, not the recorded answers.
+Sections 1 to 3 are the chunks check in the "Check in this order" diagram on the [lab page](https://aiinpracticehub.com/labs/rag-evaluation/), 4 and 5 are the prompt check, and 6 is the answer check. `inspect` shows sections 1 to 4 for any question, run live on the current code. A trace shows what happened at the time. Your fix changes what the system would send next time, not the recorded answers.
 
 Token counts come from the bundled Model2Vec potion-base-8M model's tokenizer. They're labeled "lab tokenizer" because a production model would count a little differently. The budget is a teaching constant, not a model limit.
 

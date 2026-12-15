@@ -18,7 +18,7 @@ Do the same for each incident. They don't all stop in the same place.
 
 For the incidents where the right chunk is in section 1 but not in section 3, compare **1. Candidates by similarity** with **2. After reranking**. How many rows does each have? Where was the chunk you were looking for?
 
-Then run `inspect` on the same question to see what the current code does.
+Then run `inspect` with that incident's question, typed in quotes, to see what the current code does. `inspect` takes an evaluation question ID or question text, so `inspect I1` would only search for the text "I1".
 
 Now look at what changed recently. Read `CHANGES.md`, then look at the history of the code with this command.
 
